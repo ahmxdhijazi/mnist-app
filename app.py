@@ -4,10 +4,12 @@ import io
 import base64
 import re #to clean the image data
 from flask import Flask, request, jsonify
+from flask_cors import CORS #to handle cross-origin resource sharing
 from PIL import Image, ImageOps
 from model import LinearClassifier
 
 app = Flask(__name__)
+CORS(app) #enable CORS for all routes
 
 print("Loading model...")
 #create model instance and load saved weights
@@ -35,6 +37,7 @@ def endpoint():
     #preprocess the image for our expected input
     img = ImageOps.invert(img) #invert colors
     img = img.resize((28, 28), Image.Resampling.LANCZOS) #resize to 28x28 with highest quality downscaling
+    #img.save("debug_image.png") saving for debugging purposes
     img_array = np.array(img) / 255.0 #normalize pixel values to [0, 1]
     img_tensor = torch.tensor(img_array, dtype=torch.float32).unsqueeze(0).unsqueeze(0) #add batch and channel dimensions for pytorch
     

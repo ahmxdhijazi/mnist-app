@@ -54,7 +54,15 @@ def endpoint():
     img = img.resize((28, 28), Image.Resampling.LANCZOS) #resize to 28x28 with highest quality downscaling
     #img.save("debug_image.png") saving for debugging purposes
     img_array = np.array(img) / 255.0 #normalize pixel values to [0, 1]
-    img_tensor = torch.tensor(img_array, dtype=torch.float32).unsqueeze(0).unsqueeze(0) #add batch and channel dimensions for pytorch
+    # Create the tensor (0 to 1)
+    img_tensor = torch.tensor(img_array, dtype=torch.float32)
+
+    # Apply standard MNIST normalization manually
+    # (value - mean) / std
+    img_tensor = (img_tensor - 0.1307) / 0.3081
+
+    # Add dimensions
+    img_tensor = img_tensor.unsqueeze(0).unsqueeze(0)
     
     #"throw the ball"
     with torch.no_grad(): #import for performance, skip gradient calculations

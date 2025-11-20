@@ -42,12 +42,6 @@ function draw(e) {
   context.stroke();
   [lastX, lastY] = [e.offsetX, e.offsetY];
 }
-// Clear the canvas
-clearBtn.addEventListener("click", () => {
-  // Instead of clearRect, we re-draw the white background
-  initializeCanvas();
-  resultDiv.textContent = "";
-});
 
 //Clear the canvas
 clearBtn.addEventListener("click", () => {
@@ -56,7 +50,7 @@ clearBtn.addEventListener("click", () => {
   resultDiv.textContent = "";
 });
 
-//Toggle between CNN and LC models
+//Toggle between CNN and LC models on button click
 modelToggleBtn.addEventListener("click", () => {
   if (currentModel === "cnn") {
     currentModel = "lc";
@@ -64,7 +58,7 @@ modelToggleBtn.addEventListener("click", () => {
     currentModel = "cnn";
   }
 
-  //Update the text on the page
+  //Update the text on the page depending on the selected model
   if (currentModel === "cnn") {
     modelTitle.textContent =
       "Current Model: Convolutional Neural Network (CNN)";

@@ -69,6 +69,11 @@ button:active {
   color: white;
 }
 
+#model-toggle-button {
+  background-color: #007bff; /* Blue */
+  color: white;
+}
+
 /* The <div> where we show the prediction */
 #result {
   margin-top: 25px;

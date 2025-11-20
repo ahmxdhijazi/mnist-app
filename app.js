@@ -3,12 +3,16 @@ const canvas = document.getElementById("drawing-canvas");
 const context = canvas.getContext("2d"); //For drawing on the canvas, the pen
 const clearBtn = document.getElementById("clear-button");
 const predictBtn = document.getElementById("predict-button");
+const modelToggleBtn = document.getElementById("model-toggle-button");
+const modelTitle = document.getElementById("model-title");
 const resultDiv = document.getElementById("result");
 
 //Set up drawing parameters/functionality
 let isDrawing = false;
 let lastX = 0;
 let lastY = 0;
+
+let currentModel = "cnn"; // start with CNN model
 
 // Function to "clear" the canvas by drawing a white background
 function initializeCanvas() {
@@ -52,15 +56,38 @@ clearBtn.addEventListener("click", () => {
   resultDiv.textContent = "";
 });
 
+//Toggle between CNN and LC models
+modelToggleBtn.addEventListener("click", () => {
+  if (currentModel === "cnn") {
+    currentModel = "lc";
+  } else {
+    currentModel = "cnn";
+  }
+
+  //Update the text on the page
+  if (currentModel === "cnn") {
+    modelTitle.textContent =
+      "Current Model: Convolutional Neural Network (CNN)";
+    modelToggleBtn.textContent = "Switch to LC Model";
+  } else {
+    modelTitle.textContent = "Current Model: Logistic Classifier (LC)";
+    modelToggleBtn.textContent = "Switch to CNN Model";
+  }
+});
+
 //Predict the drawn digit
 predictBtn.addEventListener("click", async () => {
   const dataURL = canvas.toDataURL("image/png");
+
   const response = await fetch("http://127.0.0.1:5000/predict", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({ image: dataURL }),
+    body: JSON.stringify({
+      image: dataURL,
+      model_type: currentModel,
+    }),
   });
   const result = await response.json();
   resultDiv.textContent = `Predicted Digit: ${result.prediction}`;
